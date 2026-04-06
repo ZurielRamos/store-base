@@ -1,0 +1,33 @@
+---
+interface Props {
+  slides: { src: string; alt: string }[];
+}
+
+const { slides } = Astro.props;
+---
+
+<div class="embla overflow-hidden" id="embla-carousel">
+  <div class="embla__container flex">
+    {slides.map((slide) => (
+      <div class="embla__slide flex-[0_0_100%] min-w-0">
+        <img src={slide.src} alt={slide.alt} class="w-full h-auto object-cover" />
+      </div>
+    ))}
+  </div>
+  <button class="embla__prev absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2" aria-label="Anterior">‹</button>
+  <button class="embla__next absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 rounded-full p-2" aria-label="Siguiente">›</button>
+</div>
+
+<script>
+  import EmblaCarousel from 'embla-carousel';
+
+  const emblaNode = document.getElementById('embla-carousel') as HTMLElement;
+  const viewportNode = emblaNode.querySelector('.embla__container') as HTMLElement;
+  const embla = EmblaCarousel(emblaNode, { loop: true });
+
+  const prevBtn = emblaNode.querySelector('.embla__prev') as HTMLButtonElement;
+  const nextBtn = emblaNode.querySelector('.embla__next') as HTMLButtonElement;
+
+  prevBtn.addEventListener('click', () => embla.scrollPrev());
+  nextBtn.addEventListener('click', () => embla.scrollNext());
+</script>
